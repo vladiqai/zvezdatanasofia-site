@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ложа „Звездата на София“</title>
 <meta name="claude:search" content="Публична начална страница на масонска ложа „Звездата на София“, Пат. № 009, Ориент София. Показва емблемата на ложата, кратко представяне на ценностите ѝ и раздел за контакт. Тъмносин фон със златна звезда, класическа антиква.">
-<meta name="description" content="Ложа „Звездата на София“, Пат. № 009, Ориент София · <i>Ordo ab Chao</i>. Символична ложа на старите, свободни и приети зидари.">
+<meta name="description" content="Ложа „Звездата на София“, Пат. № 009, Ориент София. Ordo ab Chao. Символична ложа на старите, свободни и приети зидари.">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -19,16 +19,25 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ordo-motto{font-family:"Cormorant Garamond",Georgia,serif;font-variant:small-caps;font-weight:600;letter-spacing:.16em;color:#dcbb7c;font-size:clamp(22px,2.6vw,30px);margin:2px 0 18px}
 </style>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ложа „Звездата на София“">
+<meta property="og:description" content="Пат. № 009, Ориент София. Ordo ab Chao.">
+<meta property="og:url" content="https://zvezdatanasofia.org/">
+<meta property="og:image" content="https://zvezdatanasofia.org/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
 <style>
-.hero{background:radial-gradient(circle at 72% 45%,#1f4a9a 0,var(--blue) 62%);color:var(--star);min-height:88vh;display:flex;align-items:center;padding:56px 0}
+.hero{background:radial-gradient(circle at 72% 45%,#1f4a9a 0,var(--blue) 62%);color:var(--star);min-height:min(68vh,640px);display:flex;align-items:center;padding:48px 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;width:100%}
 .meta{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);margin-bottom:14px}
 .hero h1{font-size:clamp(44px,7vw,76px);font-weight:700}
 .hero p{color:#d7def0;max-width:52ch;font-size:18px;margin:0}
-.emblem{width:100%;max-width:460px;aspect-ratio:1;justify-self:center;filter:drop-shadow(0 12px 28px #0007)}
+.emblem{width:100%;max-width:400px;aspect-ratio:1;justify-self:center;filter:drop-shadow(0 12px 28px #0007)}
 @media(max-width:760px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr;gap:28px;text-align:center}.hero p{margin-inline:auto}.emblem{max-width:240px;order:-1}}
 </style>
 <header class="hero">
@@ -89,20 +98,47 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
 <style>
 .contact{background:var(--blue);color:var(--star);padding:56px 0;margin-top:48px}
 .contact p{color:#d7def0;max-width:60ch;margin:0 0 8px}
-.contact .blank{color:var(--gold);font-weight:500}
+.cform{display:grid;gap:14px;max-width:620px;margin-top:22px}
+.cform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform label{display:grid;gap:6px;font-size:14px;color:#d7def0}
+.cform input,.cform textarea{font:16px Inter,sans-serif;color:var(--star);background:#ffffff12;border:1px solid #ffffff33;border-radius:8px;padding:12px 14px}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.cform textarea{min-height:140px;resize:vertical}
+.cform button{justify-self:start;font:600 16px Inter,sans-serif;background:var(--gold);color:#142a5c;border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+.cform button:hover{filter:brightness(1.06)}
+.cform .hp{position:absolute;left:-9999px}
+.cform small{color:#9fb0d6;font-size:13px}
+.thanks{display:none;margin-top:22px;padding:14px 18px;border:1px solid #cfa96c66;border-radius:10px;color:var(--star);max-width:620px}
+.thanks.on{display:block}
+@media(max-width:600px){.cform .row{grid-template-columns:1fr}}
 </style>
 <section class="contact" id="kontakt">
   <div class="wrap">
     <h2>Контакт</h2>
     <p>Желаещите да научат повече за ложата могат да се свържат с нас писмено.</p>
-    <p class="blank">Имейл за контакт: предстои</p>
+    <div class="thanks" id="thanks">Благодарим ви! Писмото е изпратено. Ще ви отговорим по имейл.</div>
+    <form class="cform" id="cform" action="https://formsubmit.co/contact@zvezdatanasofia.org" method="POST">
+      <input type="hidden" name="_subject" value="Ново писмо от zvezdatanasofia.org">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://zvezdatanasofia.org/?sent=1#kontakt">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>Име<input type="text" name="Име" required autocomplete="name"></label>
+        <label>Имейл<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label>Телефон (по желание)<input type="tel" name="Телефон" autocomplete="tel"></label>
+      <label>Съобщение<textarea name="Съобщение" required></textarea></label>
+      <button type="submit">Изпрати</button>
+      <small>Данните се използват само за да ви отговорим и не се публикуват.</small>
+    </form>
+    <script>if(new URLSearchParams(location.search).get('sent')){document.getElementById('thanks').classList.add('on');document.getElementById('cform').style.display='none'}</script>
   </div>
 </section>
 
 <style>
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px 0 36px}
 </style>
-<footer><div class="wrap">Ложа „Звездата на София“, Пат. № 009, Ориент София</div></footer>
+<footer><div class="wrap">Ложа „Звездата на София“, Пат. № 009, Ориент София · <i>Ordo ab Chao</i></div></footer>
 
 </body>
 </html>
